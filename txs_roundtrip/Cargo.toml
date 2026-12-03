@@ -8,7 +8,7 @@ publish = false
 
 [dependencies]
 thruput-sdk = { workspace = true, features = ["alloc"] }
-xdrs = { workspace = true, features = ["derive", "alloc", "int128"] }
+xdrs = { workspace = true, features = ["derive", "alloc"] }
 
 [lib]
 crate-type = ["rlib"]
