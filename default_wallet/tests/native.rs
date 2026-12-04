@@ -1087,7 +1087,7 @@ fn execute_rejects_forwarding_a_token_twice() {
     for (case, calls) in cases {
         let result = batch.execute(vec![mint_node(DESK, 7)], calls);
         assert!(result.frame().is_abort(), "{case}");
-        assert_wallet_error(&result, WalletError::TokenAlreadyForwarded);
+        assert_wallet_error(&result, WalletError::CallFaulted);
     }
 }
 

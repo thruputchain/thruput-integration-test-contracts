@@ -58,7 +58,8 @@ pub enum WalletError {
     /// that is not earlier in the batch, or an index past what that call
     /// returned.
     InvalidTokenRef = 8,
-    /// A token reference names a token the batch has already forwarded.
+    /// No longer thrown: the runtime rejects a token forwarded twice, which
+    /// surfaces as `CallFaulted`. Kept so the other values stay put.
     TokenAlreadyForwarded = 9,
 }
 

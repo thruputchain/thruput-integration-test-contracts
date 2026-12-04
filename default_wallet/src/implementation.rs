@@ -94,15 +94,14 @@ struct BatchTokens {
     minted: Vec<u32>,
     /// Per completed call, the ids of the tokens it returned.
     returned: Vec<AuthHandleBuf>,
-    /// Every id forwarded so far. A successful call takes the tokens it was
-    /// forwarded and a failed one ends the batch, so none can go out twice.
-    forwarded: Vec<u32>,
 }
 
 impl BatchTokens {
-    /// Resolve `token` to the id of a token the wallet still holds, and mark
-    /// it forwarded.
-    fn take(&mut self, token: &WalletTokenRef) -> u32 {
+    /// Resolve `token` to the id of a token the batch minted or a call
+    /// returned. The runtime rejects an invoke that forwards a token twice or
+    /// one the wallet no longer holds, so this need not track what was
+    /// forwarded.
+    fn take(&self, token: &WalletTokenRef) -> u32 {
         let handle = match *token {
             WalletTokenRef::Minted(index) => self.minted.get(index as usize),
             // Only completed calls have an entry, so a reference to the
@@ -112,13 +111,7 @@ impl BatchTokens {
                 .get(call as usize)
                 .and_then(|returned| returned.get(index as usize)),
         };
-        let handle = *handle
-            .unwrap_or_else(|| throw(WalletError::InvalidTokenRef));
-        if self.forwarded.contains(&handle) {
-            throw(WalletError::TokenAlreadyForwarded);
-        }
-        self.forwarded.push(handle);
-        handle
+        *handle.unwrap_or_else(|| throw(WalletError::InvalidTokenRef))
     }
 }
 
@@ -153,7 +146,6 @@ impl DefaultWallet for DefaultWalletContract {
                 })
                 .collect(),
             returned: Vec::with_capacity(calls.len()),
-            forwarded: Vec::new(),
         };
 
         let mut returns = Vec::with_capacity(calls.len());

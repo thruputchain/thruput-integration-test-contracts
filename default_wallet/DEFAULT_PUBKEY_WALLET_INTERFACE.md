@@ -107,7 +107,9 @@ Do not include partial-success or allow-failure behavior in v1 unless there is a
   call returning more or fewer tokens than expected cannot change which token
   another reference names.
 - A reference that names no token aborts with `InvalidTokenRef`. A token can be
-  forwarded once; a second reference to it aborts with `TokenAlreadyForwarded`.
+  forwarded once; the runtime rejects a call that forwards it again, so a
+  second reference aborts with `CallFaulted`. `TokenAlreadyForwarded` is no
+  longer thrown.
   References are checked call by call, immediately before the call that
   carries them.
 - At most 16 mints, and at most 64 tokens forwarded by one call. Both bounds
