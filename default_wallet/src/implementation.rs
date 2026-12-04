@@ -111,7 +111,7 @@ impl BatchTokens {
                 .get(call as usize)
                 .and_then(|returned| returned.get(index as usize)),
         };
-        *handle.unwrap_or_else(|| throw(WalletError::InvalidTokenRef))
+        *handle.or_throw(WalletError::InvalidTokenRef)
     }
 }
 
@@ -149,8 +149,8 @@ impl DefaultWallet for DefaultWalletContract {
         };
 
         let mut returns = Vec::with_capacity(calls.len());
-        let mut encoded_return_data_len = cxs_u32_len(calls.len())
-            .unwrap_or_else(|| throw(WalletError::ReturnDataTooLarge));
+        let mut encoded_return_data_len =
+            cxs_u32_len(calls.len()).or_throw(WalletError::ReturnDataTooLarge);
         for call in calls.iter() {
             let mut auth_handles = AuthHandleBuf::new();
             for token in call.tokens.iter() {
@@ -168,17 +168,16 @@ impl DefaultWallet for DefaultWalletContract {
             tokens.returned.push(returned_auth_handles);
             encoded_return_data_len = encoded_return_data_len
                 .checked_add(
-                    encoded_return_item_len(return_buf.len()).unwrap_or_else(
-                        || throw(WalletError::ReturnDataTooLarge),
-                    ),
+                    encoded_return_item_len(return_buf.len())
+                        .or_throw(WalletError::ReturnDataTooLarge),
                 )
-                .unwrap_or_else(|| throw(WalletError::ReturnDataTooLarge));
+                .or_throw(WalletError::ReturnDataTooLarge);
             if encoded_return_data_len > MAX_RETURN_DATA_BYTES {
                 throw(WalletError::ReturnDataTooLarge);
             }
             returns.push(
                 WalletBytes::try_from(return_buf.as_slice())
-                    .unwrap_or_else(|_| throw(WalletError::ReturnDataTooLarge)),
+                    .or_throw(WalletError::ReturnDataTooLarge),
             );
         }
 
