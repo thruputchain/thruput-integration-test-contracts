@@ -58,8 +58,6 @@ pub enum WalletError {
     /// that is not earlier in the batch, or an index past what that call
     /// returned.
     InvalidTokenRef = 8,
-    /// A token reference names a token the batch has already forwarded.
-    TokenAlreadyForwarded = 9,
 }
 
 #[contract(client = Client, throws = WalletError)]
