@@ -34,7 +34,7 @@ struct HTLCContract {
 }
 
 fn get_block_height() -> BlockHeight {
-    let mut height : BlockHeight = 0.into();
+    let mut height = BlockHeight::ZERO;
     thruput_sdk::sys::raw_GetBlockHeight(&mut height).unwrap();
     height
 }

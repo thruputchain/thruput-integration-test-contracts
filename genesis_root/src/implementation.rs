@@ -18,9 +18,9 @@ impl GenesisRoot for GenesisRootContract {
         root_funding: i128,
         token_funding: i128,
     ) {
-        let mut block_height: BlockHeight = 0.into();
+        let mut block_height = BlockHeight::ZERO;
         thruput_sdk::sys::raw_GetBlockHeight(&mut block_height).unwrap();
-        assert!(block_height.into_inner() <= 1);
+        assert!(block_height.as_blocks() <= 1);
 
         let token_address = thruput_sdk::types::genesis_addresses::ADDRESS_NATIVE_TOKEN;
         let token = ERC20Client::new(&token_address);
