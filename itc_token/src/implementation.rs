@@ -132,7 +132,7 @@ impl Token for TestToken {
 }
 
 #[contract]
-impl thruput_token_if::TokenBalanceCleanup for TestToken {
+impl TokenBalanceCleanup for TestToken {
     fn delete_balance(&mut self) {
         let key = get_balance_key(&get_caller());
         let balance = non_negative_int_try_get(&key)
