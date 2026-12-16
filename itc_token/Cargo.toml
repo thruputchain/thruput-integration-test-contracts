@@ -1,0 +1,41 @@
+[package]
+name = "itc_token"
+description = "Token contract"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+publish = false
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+edition.workspace = true
+
+[dependencies]
+thruput-sdk = { workspace = true }
+thruput-token-if = { workspace = true }
+
+# Optional testing dependencies
+token-native-test = { workspace = true, optional = true }
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[features]
+entrypoints = []
+dev = ["std", "thruput-sdk/dev", "thruput-token-if/dev", "dep:token-native-test"]
+std = ["thruput-sdk/std"]
+logging = ["thruput-sdk/logging", "thruput-sdk/alloc", "alloc"]
+alloc = []
+
+# Check supply increments at invocation instead of commit.
+checked = []
+
+[dev-dependencies]
+itc_token = { path = ".", features = ["dev"] }
+
+[[bin]]
+name = "itc_token"
+path = "src/main.rs"
+required-features = ["entrypoints"]
