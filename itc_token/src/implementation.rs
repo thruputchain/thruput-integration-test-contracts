@@ -8,10 +8,6 @@
 use crate::interface::*;
 use thruput_sdk::*;
 
-#[cfg(feature = "checked")]
-// use checked nnint operation to fail before commit
-use thruput_sdk::non_negative_int_strict_inc as non_negative_int_inc;
-
 // Compute keys for storing things
 
 fn get_owner_key() -> StorageKey {

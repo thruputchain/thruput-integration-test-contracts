@@ -29,9 +29,6 @@ std = ["thruput-sdk/std"]
 logging = ["thruput-sdk/logging", "thruput-sdk/alloc", "alloc"]
 alloc = []
 
-# Check supply increments at invocation instead of commit.
-checked = []
-
 [dev-dependencies]
 itc_token = { path = ".", features = ["dev"] }
 
