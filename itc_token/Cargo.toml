@@ -15,22 +15,20 @@ edition.workspace = true
 thruput-sdk = { workspace = true }
 thruput-token-if = { workspace = true }
 
-# Optional testing dependencies
-token-native-test = { workspace = true, optional = true }
-
 [lib]
 crate-type = ["rlib"]
 doctest = false
 
 [features]
 entrypoints = []
-dev = ["std", "thruput-sdk/dev", "thruput-token-if/dev", "dep:token-native-test"]
+dev = ["std", "thruput-sdk/dev", "thruput-token-if/dev"]
 std = ["thruput-sdk/std"]
 logging = ["thruput-sdk/logging", "thruput-sdk/alloc", "alloc"]
 alloc = []
 
 [dev-dependencies]
 itc_token = { path = ".", features = ["dev"] }
+token-native-test = { workspace = true }
 
 [[bin]]
 name = "itc_token"

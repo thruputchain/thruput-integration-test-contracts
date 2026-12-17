@@ -40,7 +40,7 @@ fn ensure_caller_is_owner() {
 }
 
 fn add_to_total_supply(diff: Difference) {
-    non_negative_int_inc(&get_total_supply_key(), diff)
+    thruput_sdk::non_negative_int_inc(&get_total_supply_key(), diff)
 }
 
 #[inline(never)]
